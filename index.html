@@ -159,42 +159,46 @@ function setTF(tf,button){
   button.classList.add("active");
 }
 
-function generateSignal(){
-  // Simulated price and indicator data, not live market data
-  demoPrice=+(demoPrice+(Math.random()-.5)*4).toFixed(2);
-  const rsi=Math.floor(Math.random()*61)+20;
-  const bullish=Math.random()>.5;
-  const direction=bullish?"BUY":"SELL";
-  const gap=timeframe==="M1"?1.5:timeframe==="M5"?3:timeframe==="M15"?5:8;
+async function generateSignal(){
+  const sig = document.getElementById("signal");
+  sig.textContent = "LOADING...";
+  sig.className = "neutral";
 
-  const entry=demoPrice;
-  const sl=bullish?entry-gap:entry+gap;
-  const tp1=bullish?entry+gap:entry-gap;
-  const tp2=bullish?entry+gap*2:entry-gap*2;
-  const tp3=bullish?entry+gap*3:entry-gap*3;
+  try {
+    const response = await fetch(
+      "https://zahs-gold-signal-api.zahssolo.workers.dev/signal"
+    );
 
-  document.getElementById("price").textContent=entry.toFixed(2);
-  const sig=document.getElementById("signal");
-  sig.textContent=direction;
-  sig.className=bullish?"buy":"sell";
-  document.getElementById("entry").textContent=entry.toFixed(2);
-  document.getElementById("sl").textContent=sl.toFixed(2);
-  document.getElementById("tp1").textContent=tp1.toFixed(2);
-  document.getElementById("tp2").textContent=tp2.toFixed(2);
-  document.getElementById("tp3").textContent=tp3.toFixed(2);
-  document.getElementById("score").textContent=(60+Math.floor(Math.random()*31))+"%";
-  document.getElementById("rsi").textContent=rsi;
-  document.getElementById("trend5").textContent=bullish?"BULLISH":"BEARISH";
-  document.getElementById("trend15").textContent=Math.random()>.5?"BULLISH":"BEARISH";
+    const data = await response.json();
 
-  const history=document.getElementById("history");
-  if(history.querySelector(".small"))history.innerHTML="";
-  const item=document.createElement("div");
-  item.className="historyItem";
-  item.innerHTML=`<strong style="color:${bullish?'#4ade80':'#f87171'}">${direction}</strong> · ${timeframe} · ${entry.toFixed(2)} · ${new Date().toLocaleTimeString()}`;
-  history.prepend(item);
+    sig.textContent = data.signal || "WAIT";
+    sig.className =
+      data.signal === "BUY" ? "buy" :
+      data.signal === "SELL" ? "sell" : "neutral";
+
+    document.getElementById("entry").textContent =
+      data.entry == null ? "--" : Number(data.entry).toFixed(2);
+
+    document.getElementById("sl").textContent =
+      data.stopLoss == null ? "--" : Number(data.stopLoss).toFixed(2);
+
+    document.getElementById("tp1").textContent =
+      data.takeProfit?.[0] == null ? "--" : Number(data.takeProfit[0]).toFixed(2);
+
+    document.getElementById("tp2").textContent =
+      data.takeProfit?.[1] == null ? "--" : Number(data.takeProfit[1]).toFixed(2);
+
+    document.getElementById("tp3").textContent =
+      data.takeProfit?.[2] == null ? "--" : Number(data.takeProfit[2]).toFixed(2);
+
+    document.getElementById("score").textContent =
+      (data.score || 0) + "%";
+
+  } catch (error) {
+    sig.textContent = "API ERROR";
+    sig.className = "neutral";
+  }
 }
-
 function clearHistory(){
   document.getElementById("history").innerHTML='<div class="small" style="margin-top:12px">Belum ada signal demo.</div>';
 }
