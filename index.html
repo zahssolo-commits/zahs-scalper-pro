@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAHS SCALPER PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b10;color:#f4f4f4;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#10151d;border-bottom:1px solid #2b3038}
+.brand{color:#d6b45b;font-size:24px;font-weight:bold;letter-spacing:1px}
+.sub{color:#8c96a5;font-size:12px;margin-top:5px}
+main{max-width:950px;margin:auto;padding:18px}
+.panel{background:#111720;border:1px solid #282f39;border-radius:15px;padding:17px;margin-bottom:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.label{color:#929dad;font-size:12px}
+.gold{color:#d6b45b}
+.price{font-size:28px;font-weight:bold;margin:8px 0}
+.btn{border:1px solid #393f48;background:#1a202a;color:white;padding:11px 15px;border-radius:9px;cursor:pointer}
+.btn.active{background:#d6b45b;color:#111;border-color:#d6b45b}
+.buy{color:#4ade80;font-size:28px;font-weight:bold}
+.sell{color:#f87171;font-size:28px;font-weight:bold}
+.neutral{color:#fbbf24;font-size:28px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.box{background:#0c1118;border-radius:10px;padding:14px}
+.value{font-size:19px;font-weight:bold;margin-top:8px}
+button:hover{opacity:.85}
+.small{font-size:12px;color:#929dad}
+footer{text-align:center;padding:25px;color:#77808d;font-size:12px}
+#history{margin-top:10px}
+.historyItem{border-bottom:1px solid #252c35;padding:12px 0;font-size:13px}
+.notice{font-size:12px;color:#fbbf24;line-height:1.5}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:12px}.price{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">✦ ZAHS SCALPER PRO</div>
+  <div class="sub">GOLD SIGNAL DASHBOARD · V1 DEMO</div>
+</header>
+<main>
+  <div class="panel">
+    <div class="row">
+      <div>
+        <div class="label">INSTRUMENT</div>
+        <div style="font-size:22px;font-weight:bold;margin-top:5px">XAUUSD · GOLD</div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">STATUS</div>
+        <div class="gold" id="status">DEMO MODE</div>
+      </div>
+    </div>
+    <div class="label" style="margin-top:22px">MARKET PRICE</div>
+    <div class="price" id="price">--</div>
+    <div class="small">Harga belum disambungkan ke data live</div>
+  </div>
+
+  <div class="panel">
+    <div class="label" style="margin-bottom:12px">TIMEFRAME</div>
+    <div class="row">
+      <button class="btn tf active" onclick="setTF('M1',this)">M1</button>
+      <button class="btn tf" onclick="setTF('M5',this)">M5</button>
+      <button class="btn tf" onclick="setTF('M15',this)">M15</button>
+      <button class="btn tf" onclick="setTF('M30',this)">M30</button>
+      <button class="btn tf" onclick="setTF('H1',this)">H1</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <div>
+        <div class="label">SIGNAL</div>
+        <div id="signal" class="neutral">WAIT</div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">TIMEFRAME</div>
+        <div class="value gold" id="tfDisplay">M1</div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:15px">
+      <div class="box">
+        <div class="label">ENTRY</div>
+        <div class="value" id="entry">--</div>
+      </div>
+      <div class="box">
+        <div class="label">STOP LOSS</div>
+        <div class="value" id="sl" style="color:#f87171">--</div>
+      </div>
+      <div class="box">
+        <div class="label">TAKE PROFIT 1</div>
+        <div class="value" id="tp1" style="color:#4ade80">--</div>
+      </div>
+      <div class="box">
+        <div class="label">TAKE PROFIT 2</div>
+        <div class="value" id="tp2" style="color:#4ade80">--</div>
+      </div>
+      <div class="box">
+        <div class="label">TAKE PROFIT 3</div>
+        <div class="value" id="tp3" style="color:#4ade80">--</div>
+      </div>
+      <div class="box">
+        <div class="label">SIGNAL SCORE</div>
+        <div class="value gold" id="score">--</div>
+      </div>
+    </div>
+    <button class="btn active" style="width:100%;margin-top:18px" onclick="generateSignal()">GENERATE DEMO SIGNAL</button>
+    <div class="notice" style="margin-top:12px">Signal ini dijana secara demo menggunakan harga simulasi. Ia bukan signal pasaran sebenar.</div>
+  </div>
+
+  <div class="panel">
+    <div class="label" style="margin-bottom:15px">TREND DASHBOARD</div>
+    <div class="grid">
+      <div class="box">
+        <div class="label">M15 TREND</div>
+        <div class="value" id="trend15">--</div>
+      </div>
+      <div class="box">
+        <div class="label">M5 TREND</div>
+        <div class="value" id="trend5">--</div>
+      </div>
+      <div class="box">
+        <div class="label">RSI (SIMULATED)</div>
+        <div class="value gold" id="rsi">--</div>
+      </div>
+      <div class="box">
+        <div class="label">STRATEGY</div>
+        <div class="value gold">EMA + RSI</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <div class="label">SIGNAL HISTORY</div>
+      <button class="btn" onclick="clearHistory()">CLEAR</button>
+    </div>
+    <div id="history"><div class="small" style="margin-top:12px">Belum ada signal demo.</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="label gold">ABOUT ZAHS SCALPER PRO</div>
+    <p class="small" style="line-height:1.7">
+      Dashboard prototaip untuk analisis Gold. Versi ini menggunakan simulasi.
+      Sambungan harga live, pengiraan indikator sebenar dan sistem alert
+      memerlukan integrasi data dan pembangunan seterusnya.
+    </p>
+  </div>
+</main>
+<footer>ZAHS SCALPER PRO · V1 · DEMO ONLY</footer>
+
+<script>
+let timeframe="M1";
+let demoPrice=2650.00;
+
+function setTF(tf,button){
+  timeframe=tf;
+  document.getElementById("tfDisplay").textContent=tf;
+  document.querySelectorAll(".tf").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+}
+
+function generateSignal(){
+  // Simulated price and indicator data, not live market data
+  demoPrice=+(demoPrice+(Math.random()-.5)*4).toFixed(2);
+  const rsi=Math.floor(Math.random()*61)+20;
+  const bullish=Math.random()>.5;
+  const direction=bullish?"BUY":"SELL";
+  const gap=timeframe==="M1"?1.5:timeframe==="M5"?3:timeframe==="M15"?5:8;
+
+  const entry=demoPrice;
+  const sl=bullish?entry-gap:entry+gap;
+  const tp1=bullish?entry+gap:entry-gap;
+  const tp2=bullish?entry+gap*2:entry-gap*2;
+  const tp3=bullish?entry+gap*3:entry-gap*3;
+
+  document.getElementById("price").textContent=entry.toFixed(2);
+  const sig=document.getElementById("signal");
+  sig.textContent=direction;
+  sig.className=bullish?"buy":"sell";
+  document.getElementById("entry").textContent=entry.toFixed(2);
+  document.getElementById("sl").textContent=sl.toFixed(2);
+  document.getElementById("tp1").textContent=tp1.toFixed(2);
+  document.getElementById("tp2").textContent=tp2.toFixed(2);
+  document.getElementById("tp3").textContent=tp3.toFixed(2);
+  document.getElementById("score").textContent=(60+Math.floor(Math.random()*31))+"%";
+  document.getElementById("rsi").textContent=rsi;
+  document.getElementById("trend5").textContent=bullish?"BULLISH":"BEARISH";
+  document.getElementById("trend15").textContent=Math.random()>.5?"BULLISH":"BEARISH";
+
+  const history=document.getElementById("history");
+  if(history.querySelector(".small"))history.innerHTML="";
+  const item=document.createElement("div");
+  item.className="historyItem";
+  item.innerHTML=`<strong style="color:${bullish?'#4ade80':'#f87171'}">${direction}</strong> · ${timeframe} · ${entry.toFixed(2)} · ${new Date().toLocaleTimeString()}`;
+  history.prepend(item);
+}
+
+function clearHistory(){
+  document.getElementById("history").innerHTML='<div class="small" style="margin-top:12px">Belum ada signal demo.</div>';
+}
+</script>
+</body>
+</html>
