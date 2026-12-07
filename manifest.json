@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "ZAHS SCALPER PRO",
+  "short_name": "ZAHS SCALPER",
+  "description": "Papan pemuka isyarat teknikal XAUUSD.",
+  "lang": "ms-MY",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090612",
+  "theme_color": "#090612",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
