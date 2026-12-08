@@ -1,66 +1,146 @@
 <!doctype html>
 <html lang="ms">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090711">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ZAHS PRO">
-<link rel="manifest" href="manifest.json">
-<title>ZAHS SCALPER PRO</title>
-<style>
-:root{color-scheme:dark;--bg:#090711;--panel:#15111f;--line:#30243f;--purple:#a855f7;--gold:#e8bd62;--muted:#aaa0b8;--green:#4ade80;--red:#fb7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#241333 0,#090711 48%);color:#f7f2ff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}h1{font-size:21px;letter-spacing:1.4px;margin:0;color:#d7a7ff}small,.muted{color:var(--muted)}.pill{border:1px solid #5b3979;color:#d7a7ff;border-radius:99px;padding:6px 10px;font-size:11px}
-.card{background:linear-gradient(145deg,#1b1527,#100d18);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0005}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-size:27px;font-weight:750;color:var(--gold);margin:7px 0}.status{font-size:30px;font-weight:800;letter-spacing:2px;color:var(--gold);margin:8px 0}.tag{font-size:11px;color:var(--muted);letter-spacing:1px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#0d0a13;border:1px solid #2b2137;border-radius:12px;padding:12px}.metric b{display:block;margin-top:7px;font-size:17px}
-.tfgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.tf{background:#21182d;border:1px solid #38284a;border-radius:9px;padding:10px 2px;text-align:center;font-weight:700}.tf span{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:4px}
-button{background:linear-gradient(90deg,#7e22ce,#a855f7);border:0;color:white;border-radius:12px;padding:13px 16px;font-weight:700;font-size:14px;width:100%;margin-top:10px}
-input{width:100%;background:#0d0a13;color:#fff;border:1px solid #453253;border-radius:10px;padding:12px;margin-top:8px}
-.note{font-size:12px;line-height:1.5;color:var(--muted)}footer{text-align:center;padding:18px 0;color:#796d87;font-size:11px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100b18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ZAHS SCALPER PRO">
+  <title>ZAHS SCALPER PRO</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#09070e;--panel:#15101e;--panel2:#0e0a15;--line:#30233d;--gold:#e8c66d;--purple:#a66cff;--muted:#aaa0b7;--green:#72e3a0;--red:#ff687e}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#21122d 0,#0b0811 48%,#07060a 100%);color:#f6f1fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom));}
+    .app{max-width:900px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 4px 16px}.brand{font-weight:900;letter-spacing:1.4px;font-size:20px}.brand span{color:var(--gold)}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}.pill{border:1px solid #63468b;color:#d9baff;border-radius:30px;padding:8px 12px;font-size:11px;letter-spacing:1px}
+    .card{background:linear-gradient(145deg,rgba(28,20,39,.97),rgba(13,10,19,.98));border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 12px 35px #0005}
+    .eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}.marketrow{display:flex;justify-content:space-between;align-items:center}.price{font-size:32px;font-weight:800;color:var(--gold);margin:16px 0 4px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+    .signalhead{display:flex;justify-content:space-between;align-items:center}.signal{font-size:38px;font-weight:900;letter-spacing:2px;margin:18px 0 8px;color:var(--gold)}.signal.buy{color:var(--green)}.signal.sell{color:var(--red)}
+    .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.metric{background:var(--panel2);border:1px solid #2b2036;border-radius:15px;padding:14px;min-height:78px}.metric small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-bottom:9px}.metric b{font-size:19px;overflow-wrap:anywhere}
+    .sectiontitle{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;margin-bottom:14px}.sectiontitle small{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:1.5px}
+    .tfgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tf{background:#21172c;border:1px solid #392748;border-radius:13px;padding:12px 4px;text-align:center;min-height:67px}.tf strong{display:block;font-size:15px}.tf span{display:block;font-size:10px;color:var(--muted);margin-top:7px;letter-spacing:1px}.tf.buy{border-color:#327a56;background:#10271d}.tf.sell{border-color:#853c4c;background:#2b1119}
+    .notice{border-left:3px solid var(--gold);padding:10px 12px;background:#241c16;border-radius:8px;color:#e9d8ad;font-size:12px;line-height:1.55}
+    label{display:block;font-size:11px;color:var(--muted);letter-spacing:1px;margin:12px 0 6px}input,select{width:100%;background:#0b0810;color:#fff;border:1px solid #443451;border-radius:11px;padding:12px;font-size:15px;outline:none}input:focus,select:focus{border-color:var(--purple)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    button{border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:14px;cursor:pointer}.primary{background:linear-gradient(90deg,#8f4ee7,#c08aff);color:#100819;width:100%;margin-top:16px}.secondary{background:#21172c;border:1px solid #49345d;color:#e8d8ff}.actions{display:flex;gap:9px;margin-top:10px}.actions button{flex:1}
+    .footer{text-align:center;color:#71677d;font-size:10px;letter-spacing:1.2px;padding:20px 0}.statusdot{display:inline-block;width:7px;height:7px;background:#e4b84f;border-radius:50%;margin-right:6px}
+    @media(min-width:650px){.metrics{grid-template-columns:repeat(3,1fr)}.tfgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.card{padding:22px}}
+  </style>
 </head>
 <body>
-<header><div><h1>ZAHS SCALPER PRO</h1><small>GOLD · MULTI-TIMEFRAME</small></div><span class="pill">iPHONE EDITION</span></header>
-<section class="card">
- <div class="row"><span class="tag">MARKET</span><span class="pill">XAUUSD</span></div>
- <div class="price" id="price">--</div><div class="note">Harga langsung belum disambungkan</div>
-</section>
-<section class="card">
- <div class="row"><span class="tag">SIGNAL UTAMA</span><span class="pill" id="phase">NO DATA</span></div>
- <div class="status" id="signal">WAIT</div>
- <div class="note">Tiada signal live diterima. Paparan WAIT bukan arahan dagangan.</div>
- <div class="grid" style="margin-top:14px">
-  <div class="metric"><span class="tag">ENTRY</span><b id="entry">--</b></div>
-  <div class="metric"><span class="tag">STOP LOSS</span><b id="sl">--</b></div>
-  <div class="metric"><span class="tag">TP1</span><b id="tp1">--</b></div>
-  <div class="metric"><span class="tag">TP2</span><b id="tp2">--</b></div>
-  <div class="metric"><span class="tag">TP3</span><b id="tp3">--</b></div>
-  <div class="metric"><span class="tag">STATUS SAMBUNGAN</span><b id="connection" style="font-size:13px">Belum disambung</b></div>
- </div>
-</section>
-<section class="card">
- <div class="row"><b>TIMEFRAME INDIVIDUAL</b><span class="tag">MTF</span></div>
- <div class="tfgrid" id="timeframes"></div>
- <p class="note">Setiap timeframe akan memaparkan signal sendiri selepas TradingView Alert disambungkan.</p>
-</section>
-<section class="card">
- <b>SAMBUNGAN SIGNAL</b>
- <p class="note">Medan ini disediakan untuk URL penerima webhook. Belum ada API/webhook dikonfigurasi dan aplikasi ini tidak mengambil atau mereka-reka signal.</p>
- <label class="tag" for="endpoint">WEBHOOK / API URL</label>
- <input id="endpoint" placeholder="Masukkan URL selepas API disediakan">
- <button id="save">Simpan URL pada peranti</button>
- <p class="note" id="saved">Tiada URL disimpan.</p>
-</section>
-<footer>ZAHS SCALPER PRO · Prototype UI · Not financial advice</footer>
+<div class="app">
+  <header class="top">
+    <div><div class="brand">ZAHS <span>SCALPER PRO</span></div><div class="sub">GOLD TRADING SIGNAL DASHBOARD</div></div>
+    <div class="pill">FRONTEND ONLY</div>
+  </header>
+
+  <section class="card">
+    <div class="marketrow"><div class="eyebrow">MARKET</div><div class="pill">XAUUSD</div></div>
+    <div class="price" id="marketPrice">--</div>
+    <div class="hint" id="marketHint">Harga live belum disambungkan. Tiada feed pasaran digunakan.</div>
+  </section>
+
+  <section class="card">
+    <div class="signalhead"><div class="eyebrow">SIGNAL UTAMA</div><div class="pill" id="connectionPill">NO DATA</div></div>
+    <div class="signal" id="signalText">WAIT</div>
+    <div class="hint" id="signalHint">Tiada signal live diterima. WAIT bukan arahan dagangan.</div>
+    <div class="metrics">
+      <div class="metric"><small>ENTRY</small><b id="entryVal">--</b></div>
+      <div class="metric"><small>STOP LOSS</small><b id="slVal">--</b></div>
+      <div class="metric"><small>TP1</small><b id="tp1Val">--</b></div>
+      <div class="metric"><small>TP2</small><b id="tp2Val">--</b></div>
+      <div class="metric"><small>TP3</small><b id="tp3Val">--</b></div>
+      <div class="metric"><small>SUMBER</small><b id="sourceVal" style="font-size:14px">Belum disambung</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sectiontitle"><span>TIMEFRAME INDIVIDUAL</span><small>MTF · ALL</small></div>
+    <div class="tfgrid" id="tfGrid"></div>
+    <p class="hint" style="margin:13px 2px 0">Setiap timeframe dipaparkan secara berasingan. Status WAIT bermaksud data belum dimasukkan.</p>
+  </section>
+
+  <section class="card">
+    <div class="sectiontitle"><span>INPUT SIGNAL MANUAL</span><small>LOCAL ONLY</small></div>
+    <div class="notice">Tanpa backend, aplikasi ini tidak boleh membaca signal Pine Script secara automatik. Bahagian ini membolehkan anda mengisi signal secara manual pada iPhone. Data disimpan pada peranti ini sahaja.</div>
+    <label for="tfSelect">TIMEFRAME</label><select id="tfSelect"></select>
+    <label for="direction">ARAH SIGNAL</label><select id="direction"><option value="WAIT">WAIT</option><option value="BUY">BUY</option><option value="SELL">SELL</option></select>
+    <div class="formgrid">
+      <div><label for="entry">ENTRY</label><input id="entry" inputmode="decimal" placeholder="Contoh: 2350.50"></div>
+      <div><label for="sl">STOP LOSS</label><input id="sl" inputmode="decimal" placeholder="Contoh: 2345.50"></div>
+      <div><label for="tp1">TAKE PROFIT 1</label><input id="tp1" inputmode="decimal" placeholder="TP1"></div>
+      <div><label for="tp2">TAKE PROFIT 2</label><input id="tp2" inputmode="decimal" placeholder="TP2"></div>
+      <div><label for="tp3">TAKE PROFIT 3</label><input id="tp3" inputmode="decimal" placeholder="TP3"></div>
+      <div><label for="price">HARGA PASARAN (OPTIONAL)</label><input id="price" inputmode="decimal" placeholder="Harga semasa"></div>
+    </div>
+    <button class="primary" id="saveBtn">SIMPAN SIGNAL PADA IPHONE</button>
+    <div class="actions"><button class="secondary" id="clearBtn">RESET SIGNAL</button><button class="secondary" id="resetAllBtn">RESET SEMUA DATA</button></div>
+  </section>
+
+  <section class="card">
+    <div class="sectiontitle"><span>STATUS SISTEM</span><small>LOCAL MODE</small></div>
+    <p class="hint"><span class="statusdot"></span>Frontend: READY</p>
+    <p class="hint"><span class="statusdot"></span>Backend / API: NOT CONNECTED</p>
+    <p class="hint"><span class="statusdot"></span>TradingView Pine feed: NOT CONNECTED</p>
+    <p class="hint">Versi ini tidak menghantar order dan tidak membuat dagangan automatik.</p>
+  </section>
+  <div class="footer">ZAHS SCALPER PRO · IPHONE PWA · NO BACKEND</div>
+</div>
 <script>
-const tfs=["M1","M2","M3","M4","M5","M6","M10","M12","M15","M20","M30","M45","H1","H2","H3","H4","D1","W1","MN1"];
-document.getElementById("timeframes").innerHTML=tfs.map(t=>`<div class="tf">${t}<span>WAIT</span></div>`).join("");
-const endpoint=document.getElementById("endpoint"), saved=document.getElementById("saved");
-try{endpoint.value=localStorage.getItem("zahs_endpoint")||"";if(endpoint.value)saved.textContent="URL disimpan pada peranti ini."}catch(e){}
-document.getElementById("save").addEventListener("click",()=>{try{localStorage.setItem("zahs_endpoint",endpoint.value.trim());saved.textContent=endpoint.value.trim()?"URL disimpan pada peranti ini.":"URL dikosongkan."}catch(e){saved.textContent="Simpanan tidak tersedia dalam browser ini."}});
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+const timeframes = ["M1","M2","M3","M4","M5","M6","M10","M12","M15","M20","M30","H1","H2","H3","H4","H6","H8","H12","D","W","MN"];
+const grid = document.getElementById("tfGrid"), select = document.getElementById("tfSelect");
+timeframes.forEach(tf => {
+  const tile=document.createElement("div"); tile.className="tf"; tile.id="tile-"+tf;
+  tile.innerHTML=`<strong>${tf}</strong><span>WAIT</span>`; grid.appendChild(tile);
+  const opt=document.createElement("option"); opt.value=tf; opt.textContent=tf; select.appendChild(opt);
+});
+const key="zahs_scalper_pro_manual_signal_v1";
+function getData(){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return {}}}
+function fmt(v){return v===undefined||v===null||v===""?"--":v}
+function render(){
+ const data=getData(), active=data.active||null;
+ document.querySelectorAll(".tf").forEach(el=>{el.className="tf";el.querySelector("span").textContent="WAIT"});
+ Object.entries(data.byTf||{}).forEach(([tf,s])=>{const el=document.getElementById("tile-"+tf);if(el){el.classList.add(s.direction.toLowerCase());el.querySelector("span").textContent=s.direction}});
+ if(active){
+  document.getElementById("signalText").textContent=active.direction;
+  document.getElementById("signalText").className="signal "+active.direction.toLowerCase();
+  document.getElementById("connectionPill").textContent="MANUAL";
+  document.getElementById("signalHint").textContent="Signal manual untuk "+active.tf+". Bukan signal live daripada TradingView.";
+  document.getElementById("entryVal").textContent=fmt(active.entry);
+  document.getElementById("slVal").textContent=fmt(active.sl);
+  document.getElementById("tp1Val").textContent=fmt(active.tp1);
+  document.getElementById("tp2Val").textContent=fmt(active.tp2);
+  document.getElementById("tp3Val").textContent=fmt(active.tp3);
+  document.getElementById("sourceVal").textContent="Manual / iPhone";
+  document.getElementById("marketPrice").textContent=fmt(active.price);
+  document.getElementById("marketHint").textContent=active.price?"Harga dimasukkan secara manual.":"Harga live belum disambungkan.";
+ }else{
+  document.getElementById("signalText").textContent="WAIT";
+  document.getElementById("signalText").className="signal";
+  document.getElementById("connectionPill").textContent="NO DATA";
+  document.getElementById("signalHint").textContent="Tiada signal dimasukkan. WAIT bukan arahan dagangan.";
+  ["entryVal","slVal","tp1Val","tp2Val","tp3Val"].forEach(id=>document.getElementById(id).textContent="--");
+  document.getElementById("sourceVal").textContent="Belum disambung";
+  document.getElementById("marketPrice").textContent="--";
+  document.getElementById("marketHint").textContent="Harga live belum disambungkan. Tiada feed pasaran digunakan.";
+ }
+}
+function clearInputs(){["entry","sl","tp1","tp2","tp3","price"].forEach(id=>document.getElementById(id).value="");document.getElementById("direction").value="WAIT"}
+document.getElementById("saveBtn").addEventListener("click",()=>{
+ const tf=select.value, direction=document.getElementById("direction").value;
+ const read=id=>document.getElementById(id).value.trim();
+ const signal={tf,direction,entry:read("entry"),sl:read("sl"),tp1:read("tp1"),tp2:read("tp2"),tp3:read("tp3"),price:read("price"),updatedAt:new Date().toISOString()};
+ const data=getData();data.byTf=data.byTf||{};data.byTf[tf]=signal;data.active=signal;
+ localStorage.setItem(key,JSON.stringify(data));render();
+});
+document.getElementById("clearBtn").addEventListener("click",()=>{
+ const data=getData();if(data.byTf)delete data.byTf[select.value];if(data.active&&data.active.tf===select.value)data.active=null;localStorage.setItem(key,JSON.stringify(data));clearInputs();render();
+});
+document.getElementById("resetAllBtn").addEventListener("click",()=>{
+ if(confirm("Padam semua signal manual yang disimpan pada iPhone ini?")){localStorage.removeItem(key);clearInputs();render()}
+});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
-</body></html>
+</body>
+</html>

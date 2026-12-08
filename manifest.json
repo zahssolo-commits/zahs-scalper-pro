@@ -3,6 +3,15 @@
   "short_name": "ZAHS PRO",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#090711",
-  "theme_color": "#090711"
+  "background_color": "#09070e",
+  "theme_color": "#100b18",
+  "description": "Gold trading signal dashboard - frontend only",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
