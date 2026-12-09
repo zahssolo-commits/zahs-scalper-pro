@@ -107,10 +107,10 @@ function parseLivePrice(payload){
  const timeRaw=payload.updated_at||payload.price_as_of||payload.timestamp||payload.time||readPath(payload,"data.updated_at")||readPath(payload,"data.timestamp")||readPath(payload,"data.price_as_of");
  const timestamp=typeof timeRaw==="number"?(timeRaw>1e12?timeRaw:timeRaw*1000):(timeRaw?Date.parse(timeRaw):NaN);
  if(!Number.isFinite(price)||price<=0)return {ok:false,reason:"Respons API tiada nilai harga yang sah."};
- if(!Number.isFinite(timestamp))return {ok:false,reason:"Harga diterima tetapi timestamp tiada; status LIVE tidak boleh disahkan.",price};
+ if(!Number.isFinite(timestamp))return {ok:true,price,timestamp:null,receivedAt:Date.now(),verifiedFreshness:false,source:payload.source||payload.price_source||"ZAHS GOLD FEED"};
  const ageSeconds=(Date.now()-timestamp)/1000;
  if(ageSeconds < -30 || ageSeconds > MAX_PRICE_AGE_SECONDS)return {ok:false,reason:"Data harga sudah lama ("+Math.max(0,Math.round(ageSeconds))+"s). Menunggu data baharu.",price};
- return {ok:true,price,timestamp,source:payload.source||payload.price_source||"ZAHS GOLD FEED"};
+ return {ok:true,price,timestamp,receivedAt:Date.now(),verifiedFreshness:true,source:payload.source||payload.price_source||"ZAHS GOLD FEED"};
 }
 function setPriceStatus(text,status){
  const el=document.getElementById("priceStatus");if(!el)return;
@@ -130,8 +130,10 @@ async function refreshLivePrice(){
   }
   lastLivePrice=parsed;
   document.getElementById("marketPrice").textContent=parsed.price.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-  document.getElementById("marketHint").textContent="XAUUSD · "+parsed.source+" · Dikemas kini "+new Date(parsed.timestamp).toLocaleTimeString("ms-MY");
-  setPriceStatus("LIVE · "+Math.round((Date.now()-parsed.timestamp)/1000)+"s", "LIVE");
+  document.getElementById("marketHint").textContent=parsed.verifiedFreshness
+   ?"XAUUSD · "+parsed.source+" · Masa sumber "+new Date(parsed.timestamp).toLocaleTimeString("ms-MY")
+   :"XAUUSD · "+parsed.source+" · Diterima "+new Date(parsed.receivedAt).toLocaleTimeString("ms-MY")+" · timestamp sumber belum disediakan";
+  setPriceStatus(parsed.verifiedFreshness?"LIVE · "+Math.round((Date.now()-parsed.timestamp)/1000)+"s":"CONNECTED · MASA SUMBER TIADA",parsed.verifiedFreshness?"LIVE":"STALE");
  }catch(error){
   setPriceStatus("DISCONNECTED","OFF");
   document.getElementById("marketHint").textContent="Feed belum dapat dicapai: "+(error&&error.message?error.message:"ralat sambungan")+". Semak Worker, CORS dan endpoint /price.";
