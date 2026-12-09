@@ -37,7 +37,8 @@
   <section class="card">
     <div class="marketrow"><div class="eyebrow">MARKET</div><div class="pill">XAUUSD</div></div>
     <div class="price" id="marketPrice">--</div>
-    <div class="hint" id="marketHint">Harga live belum disambungkan. Tiada feed pasaran digunakan.</div>
+    <div class="hint" id="marketHint">Menyambung ke feed harga XAUUSD...</div>
+    <div class="hint" id="priceStatus" style="margin-top:8px"><span class="statusdot"></span>PRICE FEED: CONNECTING</div>
   </section>
 
   <section class="card">
@@ -94,6 +95,48 @@ timeframes.forEach(tf => {
   tile.innerHTML=`<strong>${tf}</strong><span>WAIT</span>`; grid.appendChild(tile);
   const opt=document.createElement("option"); opt.value=tf; opt.textContent=tf; select.appendChild(opt);
 });
+const PRICE_ENDPOINT="https://zahs-gold-signal-api.zahssolo.workers.dev/price";
+const PRICE_POLL_MS=5000;
+const MAX_PRICE_AGE_SECONDS=120;
+let lastLivePrice=null;
+function readPath(obj,path){return path.split(".").reduce((v,k)=>v&&v[k]!==undefined?v[k]:undefined,obj)}
+function parseLivePrice(payload){
+ const paths=["price","xau.price","spot_usd_oz","data.price","data.xau.price","result.price"];
+ let raw;for(const p of paths){raw=readPath(payload,p);if(raw!==undefined&&raw!==null&&raw!=="")break}
+ const price=Number(raw);
+ const timeRaw=payload.updated_at||payload.price_as_of||payload.timestamp||payload.time||readPath(payload,"data.updated_at")||readPath(payload,"data.timestamp")||readPath(payload,"data.price_as_of");
+ const timestamp=typeof timeRaw==="number"?(timeRaw>1e12?timeRaw:timeRaw*1000):(timeRaw?Date.parse(timeRaw):NaN);
+ if(!Number.isFinite(price)||price<=0)return {ok:false,reason:"Respons API tiada nilai harga yang sah."};
+ if(!Number.isFinite(timestamp))return {ok:false,reason:"Harga diterima tetapi timestamp tiada; status LIVE tidak boleh disahkan.",price};
+ const ageSeconds=(Date.now()-timestamp)/1000;
+ if(ageSeconds < -30 || ageSeconds > MAX_PRICE_AGE_SECONDS)return {ok:false,reason:"Data harga sudah lama ("+Math.max(0,Math.round(ageSeconds))+"s). Menunggu data baharu.",price};
+ return {ok:true,price,timestamp,source:payload.source||payload.price_source||"ZAHS GOLD FEED"};
+}
+function setPriceStatus(text,status){
+ const el=document.getElementById("priceStatus");if(!el)return;
+ const color=status==="LIVE"?"#72e3a0":status==="STALE"?"#e4b84f":"#ff687e";
+ el.innerHTML='<span class="statusdot" style="background:'+color+'"></span>PRICE FEED: '+text;
+}
+async function refreshLivePrice(){
+ try{
+  const response=await fetch(PRICE_ENDPOINT,{method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const payload=await response.json();
+  const parsed=parseLivePrice(payload);
+  if(!parsed.ok){
+   setPriceStatus(parsed.price?"STALE":"DISCONNECTED",parsed.price?"STALE":"OFF");
+   document.getElementById("marketHint").textContent=parsed.reason;
+   return;
+  }
+  lastLivePrice=parsed;
+  document.getElementById("marketPrice").textContent=parsed.price.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById("marketHint").textContent="XAUUSD · "+parsed.source+" · Dikemas kini "+new Date(parsed.timestamp).toLocaleTimeString("ms-MY");
+  setPriceStatus("LIVE · "+Math.round((Date.now()-parsed.timestamp)/1000)+"s", "LIVE");
+ }catch(error){
+  setPriceStatus("DISCONNECTED","OFF");
+  document.getElementById("marketHint").textContent="Feed belum dapat dicapai: "+(error&&error.message?error.message:"ralat sambungan")+". Semak Worker, CORS dan endpoint /price.";
+ }
+}
 const key="zahs_scalper_pro_manual_signal_v1";
 function getData(){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return {}}}
 function fmt(v){return v===undefined||v===null||v===""?"--":v}
@@ -140,6 +183,8 @@ document.getElementById("resetAllBtn").addEventListener("click",()=>{
  if(confirm("Padam semua signal manual yang disimpan pada iPhone ini?")){localStorage.removeItem(key);clearInputs();render()}
 });
 render();
+refreshLivePrice();
+setInterval(refreshLivePrice,PRICE_POLL_MS);
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
 </body>
